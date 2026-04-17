@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Steps in whisky production</title>
+
+    <meta name="author" content="Jan Roger Sandbakken">
+    <meta name="email" content="mailjaro@gmail.com">
+    <meta name="github_url" content="https://github.com/mailjaro">
+    <meta name="date" content="Fenruar 2026">
+    <meta name="version" content="1.0">
+    <meta name="status" content>
+
+    <style type="text/css">
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+display: flex;
+
+height: 100vh;
+
+font-family: sans-serif;
+background-color: #2a1f31;
+overflow: hidden;
+
+}
+nav {
+width: 250px;
+
+background-color: #050820;
+color: white;
+padding: 20px;
+overflow-y: auto;
+
+flex-shrink: 0;
+
+}
+main {
+flex: 1;
+
+background-color: #070a24;
+color: #d9edeb;
+padding: 40px;
+overflow-y: auto;
+font-size: 1.2em;
+line-height: 1.5;
+}
+
+ol,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+margin-top: 1.4em;
+font-family: 'URW Bookman';
+}
+p {
+margin: 1em 0;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+a {
+color: #9a9a9a;
+text-decoration: none;
+}
+a:visited {
+color: #9a9a9a;
+text-decoration: none;
+}
+a:hover {
+color: hwb(32 49% 6%);
+text-decoration: underline;
+}
+
+ol,
+ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li {
+color: #829abc;
+;
+}
+
+table {
+margin-top: 2.0em;
+margin-bottom: 2.5em;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-bottom: 1px solid #dcddea;
+color: #829abc;
+font-size: 0.95em;
+font-family: sans-serif;
+}
+th {
+border-top: 1px solid #dcddea;
+border-bottom: 1px solid #dcddea;
+padding: 0.25em 0.5em 0.25em 0.5em;
+text-align: left;
+color: #829abc;
+font-size: 0.94em;
+font-family: sans-serif;
+padding: 0.25em 1em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+
+.centerpict {
+display: block;
+margin-left: auto;
+margin-right: auto;
+width: 80%;
+}
+.leftpict {
+display: block;
+margin-left: 0;
+margin-right: auto;
+max-width: 100%;
+height: auto;
+max-height: 300px;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC>ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+
+.display.math {
+display: block;
+text-align: center;
+margin: 0.5rem auto;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: 'FiraCode Nerd Font Mono', Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 100%;
+margin: 0;
+hyphens: manual;
+white-space: pre-wrap;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+display: block;
+white-space: pre;
+margin: 0;
+font-family: 'Courier New', Courier, monospace;
+}
+pre>code.sourceCode {
+white-space: pre;
+position: relative;
+}
+pre>code.sourceCode>span {
+display: inline-block;
+line-height: 1.25;
+}
+pre>code.sourceCode>span:empty {
+height: 1.2em;
+}
+pre.sourceCode {
+margin: 0;
+}
+div.sourceCode {
+margin: 2em 0;
+border-color: #767676;
+border-style: ridge;
+}
+
+
+p>code {
+color: rgb(235, 248, 163);
+}
+
+.sourceCode.bash,
+.sourceCode.makefile,
+.sourceCode.css,
+.sourceCode.yaml,
+.sourceCode.lua,
+.sourceCode.latex,
+.sourceCode.default {
+padding: 8px 4px 8px 8px;
+line-height: 1.66em;
+font-family: 'FiraCode Nerd Font Mono';
+}
+.sourceCode.bash,
+.sourceCode.makefile {
+background: #000;
+}
+.sourceCode.sourceCode.yaml,
+.sourceCode.css,
+.sourceCode.sourceCode.lua,
+.sourceCode.latex,
+.sourceCode.default {
+background: #251f2b;
+color: #bdbfc0;
+}
+
+
+code span.al {
+color: red;
+}
+
+code span.an {
+color: red;
+}
+
+code span.at {
+color: #fdfda2;
+}
+
+code span.bn {
+color: red;
+}
+
+code span.bu {
+color: #99bdfa;
+}
+
+code span.cf {
+color: #99bdfa
+}
+
+code span.ch {
+color: #fdfda2;
+}
+
+code span.cn {
+color: rgb(119, 101, 188);
+}
+
+code span.co {
+color: #425b40;
+font-style: italic;
+}
+
+code span.do {
+color: red;
+}
+
+code span.dt {
+color: #fdfda2
+}
+
+code span.dv {
+color: #d4c8ba;
+}
+
+code span.er {
+color: #f3fa6a;
+}
+
+code span.ex {
+color: #99bdfa
+}
+
+code span.fl {
+color: red
+}
+
+code span.fu {
+color: #99bdfa
+}
+
+code span.im {
+color: red;
+}
+
+code span.in {
+color: red;
+}
+
+code span.kw {
+color: #82aaef;
+}
+
+code span.op {
+color: #f9cf52;
+}
+
+code span.pp {
+color: #f9cf52;
+}
+
+code span.sc {
+color: rgb(244, 240, 129);
+}
+
+code span.ss {
+color: #d8cbbd;
+}
+
+code span.st {
+color: #79b37b;
+}
+
+code span.va {
+color: #fea3a3
+}
+
+code span.vs {
+color: rgb(162, 162, 175);
+}
+
+code span.wa {
+color: red
+}
+
+@media print {
+
+nav {
+display: none !important;
+}
+
+body {
+display: block !important;
+height: auto !important;
+overflow: visible !important;
+}
+
+main {
+position: static !important;
+height: auto !important;
+overflow: visible !important;
+padding: 0 !important;
+margin: 0 !important;
+}
+
+h1 {
+page-break-before: always;
+}
+}</style>
+</head>
+
+<body>
+
+        <nav>
+        <h2>Innhold</h2>
+        <ul>
+        <li><a href="#the-production-of-whiskies" id="toc-the-production-of-whiskies">🥃 The production of
+        whiskies</a></li>
+        <li><a href="#malt-whisky-production" id="toc-malt-whisky-production">🏭 Malt Whisky Production</a>
+        <ul>
+        <li><a href="#malting" id="toc-malting">1. 🌾 Malting</a>
+        <ul>
+        <li><a href="#steeping" id="toc-steeping">1.1 Steeping</a></li>
+        <li><a href="#germination" id="toc-germination">1.2
+        Germination</a></li>
+        <li><a href="#kilning" id="toc-kilning">1.3 Kilning</a></li>
+        </ul></li>
+        <li><a href="#mashing" id="toc-mashing">2. ⚙️ Mashing</a>
+        <ul>
+        <li><a href="#grinding" id="toc-grinding">2.1 Grinding</a></li>
+        <li><a href="#mashing-1" id="toc-mashing-1">2.2 Mashing</a></li>
+        </ul></li>
+        <li><a href="#fermentation" id="toc-fermentation">3. 🍺
+        Fermentation</a></li>
+        <li><a href="#distillation" id="toc-distillation">4. 🔥
+        Distillation</a></li>
+        <li><a href="#maturation" id="toc-maturation">5. 🛢️
+        Maturation</a>
+        <ul>
+        <li><a href="#other-name-conventions" id="toc-other-name-conventions">Other name conventions</a></li>
+        </ul></li>
+        </ul></li>
+        <li><a href="#grain-whisky-production" id="toc-grain-whisky-production">🏭 Grain Whisky Production</a>
+        <ul>
+        <li><a href="#raw-materials-and-cooking" id="toc-raw-materials-and-cooking">1. 🌾 Raw Materials and
+        Cooking</a></li>
+        <li><a href="#conversion-saccharification" id="toc-conversion-saccharification">2. 🔬 Conversion
+        (Saccharification)</a></li>
+        <li><a href="#fermentation-1" id="toc-fermentation-1">3. 🍺
+        Fermentation</a></li>
+        <li><a href="#continuous-distillation-column-still" id="toc-continuous-distillation-column-still">4. 🔥 Continuous
+        Distillation (Column Still)</a>
+        <ul>
+        <li><a href="#how-it-works" id="toc-how-it-works">How it
+        works:</a></li>
+        <li><a href="#resulting-spirit" id="toc-resulting-spirit">Resulting spirit</a></li>
+        </ul></li>
+        <li><a href="#maturation-1" id="toc-maturation-1">5. 🛢️
+        Maturation</a></li>
+        <li><a href="#use-in-whisky-blends-and-single-grain-releases" id="toc-use-in-whisky-blends-and-single-grain-releases">6. 🥃
+        Use in Whisky Blends and Single Grain Releases</a></li>
+        </ul></li>
+        <li><a href="#blended-whiskies" id="toc-blended-whiskies">🥃
+        Blended whiskies</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+                <h1 id="the-production-of-whiskies">🥃 The production of
+                whiskies</h1>
+                <p>In the following sections, we’ll outline the basic
+                production methods used to make whisky, focusing on the
+                two main types: malt whisky and grain whisky.</p>
+                <h1 id="malt-whisky-production">🏭 Malt Whisky
+                Production</h1>
+                <p>A malt whisky is always made from water, barley and
+                yeast.</p>
+                <h2 id="malting">1. 🌾 Malting</h2>
+                <h3 id="steeping">1.1 Steeping</h3>
+                <p>Barley is first soaked in cool water (typically 12–16
+                °C) in so called steeps, alternately submerged and
+                drained, for 2–3 days to awaken the dormant grain.
+                Moisture content rises from about 12% to roughly 45%,
+                activating and developing enzymes (most importantly
+                alpha-amylase and beta-amylase) needed later in
+                mashing.</p>
+                <h3 id="germination">1.2 Germination</h3>
+                <p>The soaked barley is then allowed to germinate for
+                4–7 days. During this stage the grain begins to sprout,
+                and enzymes break down proteins and carbohydrates,
+                making starches accessible for conversion to sugars.
+                Germination traditionally occurs on malting floors. The
+                resulting product is called <em>green malt</em>.</p>
+                <h3 id="kilning">1.3 Kilning</h3>
+                <p>Kilning halts germination by drying and heating the
+                green malt. Over 1–2 days the temperature is gradually
+                raised (often from ~50 °C up to 70–75 °C for most malts,
+                and up to ~90–100 °C for specialty malts), reducing
+                moisture level to about 4–5%. Historically, the malt was
+                spread on a perforated floor and turned by hand (still
+                done at distilleries like Springbank), though modern
+                mechanical kilns now are common.</p>
+                <p>The heat source influences flavour: most malt is
+                dried with hot air, contributing minimal flavour, while
+                burning peat imparts smoky and peaty aromas.</p>
+                <p>Malting is an expensive process, so most distilleries
+                source malt from commercial maltsters. Only a small
+                number—such as Balvenie, Bowmore, Highland Park,
+                Laphroaig and Springbank—still malt some of their own
+                barley.</p>
+                <p>Less-discussed but necessary steps are
+                <em>deculming</em> and <em>malt cleaning</em>, where
+                rootlets (culms) and debris such as stones or metal
+                fragments are removed.</p>
+                <h2 id="mashing">2. ⚙️ Mashing</h2>
+                <h3 id="grinding">2.1 Grinding</h3>
+                <p>Before mashing, the malt is milled into grist—a
+                mixture of coarse particles, finer flour, and husk. The
+                balance is crucial: too fine and the mash clogs; too
+                coarse and extraction suffers. Proper milling ensures
+                enzymes can access starches efficiently.</p>
+                <h3 id="mashing-1">2.2 Mashing</h3>
+                <p>The grist is then fed into a mash tun (usually
+                stainless steel, sometimes traditional cast iron or
+                wood) and mixed with hot water. Mashing most often
+                involves three (but sometime four) water
+                additions—strike water, second water and sparge
+                water—each hotter than the previous, usually ranging
+                from about 63–65 °C up to 78–80 °C. These temperatures
+                optimize enzymatic conversion of starches into
+                fermentable sugars.</p>
+                <p>After 90–120 minutes, a sugary liquid called
+                <em>wort</em> is drawn off from the bottom of the mash
+                tun.</p>
+                <p>The remaining grain solids, called draff, are
+                commonly used as high-protein cattle feed (as are the
+                culms removed earlier).</p>
+                <h2 id="fermentation">3. 🍺 Fermentation</h2>
+                <p>The wort is cooled to about 20–25 °C and transferred
+                to washbacks—large fermentation vessels made from
+                stainless steel or wood (often Oregon pine or Douglas
+                fir). Once cooled, yeast is added. The mixture is now
+                called <em>wash</em>.</p>
+                <p>Yeast converts sugars into alcohol and produces key
+                flavour compounds such as esters, acids, and higher
+                alcohols. Fermentation temperature, aerobic/anaerobic
+                balance, and fermentation time all strongly influence
+                flavour. Short fermentations (48–60 hours) often yield
+                cleaner profiles, while long fermentations (72–120+
+                hours) produce more esters and complexity.</p>
+                <p>After fermentation, the wash typically reaches 7–10%
+                ABV.</p>
+                <p>Washbacks are thoroughly cleaned between batches to
+                prevent unwanted microbial growth.</p>
+                <h2 id="distillation">4. 🔥 Distillation</h2>
+                <p>Malt whisky is distilled in copper pot stills—usually
+                two in Scotland (wash still and spirit still) and often
+                three in Ireland (wash, intermediate and spirit still),
+                producing a lighter spirit. There are exceptions in both
+                countries; Auchentoshan, Hazelburn, Benriach, Glenloyne
+                and Bruichladdich are (regularly or on occasion)
+                Scottish triple distillers.</p>
+                <p>The wash is heated in the wash still. Vapour rise
+                through the swan neck, travel along the lyne arm, and
+                condense in a condenser (worm tub or shell-and-tube).
+                Because alcohol boils at a lower temperature than water,
+                the condensed liquid—low wines—is stronger, typically
+                20–30% ABV. Other compounds, including important flavour
+                molecules, also make the journey into the low wine.</p>
+                <p>The low wines are redistilled in the spirit still.
+                The output passes through the spirit safe (originally
+                locked for tax control), where the distiller monitors
+                and directs the flow. Distillation is divided into:</p>
+                <ul>
+                <li><p>Foreshots (heads): the early flow, very volatile,
+                undesirable compounds</p></li>
+                <li><p>Hearts: the clean, desirable middle cut</p></li>
+                <li><p>Feints (tails): the late flow, heavier, oily
+                compounds appearing later</p></li>
+                </ul>
+                <p>Only the hearts become whisky. The precise timing of
+                the cut (switching from heads to hearts to tails)
+                greatly shapes flavour.</p>
+                <p>Modern yeast strains generate minimal methanol, so a
+                small overlap between late heads or early tails may be
+                included to build complexity.</p>
+                <p>A double distillation typically lasts 10–14 hours in
+                total. A triple distillation adds an extra cycle of
+                roughly similar duration.</p>
+                <p>New-make spirit is totally clear and typically
+                emerges at 67–72% ABV (higher—sometimes 75%—in triple
+                distillation).</p>
+                <p>Still shape also influences flavour significantly.
+                Factors such as:</p>
+                <ul>
+                <li><p>height of the neck</p></li>
+                <li><p>upward, level, or downward angle of the lyne
+                arm</p></li>
+                <li><p>width, curvature, and overall volume</p></li>
+                </ul>
+                <p>affect reflux and copper contact. Copper removes
+                sulphur compounds and contributes to a cleaner
+                spirit.</p>
+                <h2 id="maturation">5. 🛢️ Maturation</h2>
+                <p>The new-make spirit is diluted (usually to around
+                63–65% ABV) and filled into casks, where it must mature
+                for at least three years in Scotland and Ireland. Most
+                casks are:</p>
+                <ul>
+                <li><p>Ex-bourbon barrels (American oak, from U.S.
+                distilleries, used once for bourbon by law)</p></li>
+                <li><p>Sherry casks (European or American oak) seasoned
+                with sherry specifically for the whisky
+                industry</p></li>
+                <li><p>Other casks—such as wine barrels or STR casks
+                (Shaved, Toasted, Re-charred)—are also used, especially
+                for modern or faster-maturing styles.</p></li>
+                </ul>
+                <p>Malt whisky often matures for 10–12 years or longer,
+                sometimes in multiple cask types. Oak breathes: casks
+                expand and contract with seasonal and daily temperature
+                changes, interacting with air and microclimate. Coastal
+                warehouses, for example, often produce spirit with
+                maritime notes.</p>
+                <p>Maturation contributes 60–80% of the whisky’s final
+                character. General flavour tendencies include:</p>
+                <ul>
+                <li><p>Bourbon barrels: vanilla, caramel, honey,
+                coconut, light oak</p></li>
+                <li><p>Sherry casks: dried fruits, nuts, spices, rich
+                sweetness</p></li>
+                <li><p>STR casks: toasted oak, caramelised sugars, dark
+                chocolate, roasted spice</p></li>
+                </ul>
+                <p>The color of the whisky also come from its time on
+                casks; principally all the color. In practice,
+                artificial color is often added as well. Distillers in
+                Scotland are permitted to add E150a (spirit caramel) for
+                consistent coloring. Often the label says “natural
+                color” or “no added color” if no artificial color is
+                used, and there seem to be a growing movement toward
+                natural coloring. Benriach 12 is an example of a
+                naturally colored malt whisky.</p>
+                <h3 id="other-name-conventions">Other name
+                conventions</h3>
+                <p>A <strong>single malt whisky</strong> is made at one
+                distillery from 100% malted barley. Most bottlings marry
+                several casks for consistency; <strong>single cask
+                releases</strong> come from one individual cask.</p>
+                <p>Bottled whisky must be at least 40% ABV. Many
+                whiskies are diluted to 40–48%—not a drawback, as water
+                helps open aromas. <strong>Cask strength whisky</strong>
+                is bottled without dilution, often 52–68% ABV.</p>
+                <p>Many whiskies are <strong>chill-filtered</strong> at
+                about 5–10 °C to remove haze-forming compounds. This is
+                mostly cosmetic, but some drinkers prefer
+                non-chill-filtered whisky. Above roughly 46% ABV, haze
+                does not form, making chill filtration unnecessary.</p>
+                <h1 id="grain-whisky-production">🏭 Grain Whisky
+                Production</h1>
+                <p>Grain whisky production shares some similarities with
+                malt whisky making, but the process is also
+                fundamentally different. Grain whisky is made from
+                water, yeast and typically wheat (the most common raw
+                material today) or maize (still used by some
+                distilleries). A small amount of malted barley (usually
+                5–10%) is also added because it contains the essential
+                enzymes needed to convert starches into fermentable
+                sugars.</p>
+                <h2 id="raw-materials-and-cooking">1. 🌾 Raw Materials
+                and Cooking</h2>
+                <p>The chosen grain is milled into either:</p>
+                <ul>
+                <li><p>coarse flour (for wheat)</p></li>
+                <li><p>fine grits (for maize)</p></li>
+                </ul>
+                <p>Unlike malt whisky, grain whisky production does not
+                involve steeping, germination, or kilning, because the
+                raw grains are not malted.</p>
+                <p>The milled grain is then cooked at high temperatures.
+                The purpose of cooking is:</p>
+                <ul>
+                <li><p>to gelatinise the starches, making them
+                accessible to enzymes</p></li>
+                <li><p>to break down tough grain structures, especially
+                in maize</p></li>
+                </ul>
+                <p>Once cooking is complete, the mixture is cooled.</p>
+                <h2 id="conversion-saccharification">2. 🔬 Conversion
+                (Saccharification)</h2>
+                <p>When the cooked grain mash has cooled to
+                enzyme-friendly temperatures (typically around 60–65
+                °C), malted barley is added. The enzymes from the malted
+                barley—primarily alpha-amylase and beta-amylase—convert
+                the gelatinised starches into fermentable sugars.</p>
+                <p>This sweetened mixture is known as <em>grain
+                mash</em>.</p>
+                <h2 id="fermentation-1">3. 🍺 Fermentation</h2>
+                <p>The grain mash is next transferred to large
+                fermentation vessels, where yeast is added. Fermentation
+                follows the same biochemical principles as malt whisky,
+                but usually runs longer, often 60–100 hours.</p>
+                <p>The reasons for extended fermentation include:</p>
+                <ul>
+                <li><p>grain mash contributes fewer inherent flavours
+                than malt</p></li>
+                <li><p>longer fermentation builds esters and fruity
+                notes to enrich the character</p></li>
+                </ul>
+                <p>The resulting liquid, still called wash, typically
+                reaches 8–10% ABV.</p>
+                <h2 id="continuous-distillation-column-still">4. 🔥
+                Continuous Distillation (Column Still)</h2>
+                <p>Unlike malt whisky, grain whisky is distilled using a
+                continuous column still, also known as a Coffey still.
+                It consists of two connected columns: the analyser and
+                the rectifier.</p>
+                <h3 id="how-it-works">How it works:</h3>
+                <ul>
+                <li><p>The fermented wash enters the top of the analyser
+                column.</p></li>
+                <li><p>Steam enters from the bottom and rises
+                upward.</p></li>
+                <li><p>Inside, perforated trays and plates create
+                repeated cycles of:</p>
+                <ul>
+                <li><p>rising vapour</p></li>
+                <li><p>falling condensed liquid</p></li>
+                </ul></li>
+                </ul>
+                <p>This creates continuous reflux. As vapour rises
+                through the system, it becomes progressively purer and
+                higher in alcohol.</p>
+                <p>The distiller selects the spirit by drawing it off at
+                a specific height in the rectifier column, where alcohol
+                concentration and purity meet the desired profile.
+                Heavier, oilier compounds fall lower in the system and
+                are not collected.</p>
+                <p>Contrary to the pot stills, that run on batches and
+                must be regularly cleaned, a column still can run
+                continuously.</p>
+                <h3 id="resulting-spirit">Resulting spirit</h3>
+                <p>Column stills produce a very clean, light, and
+                high-strength spirit, typically around 90–94% ABV
+                (depending on design and settings). This spirit is then
+                diluted before filling into casks.</p>
+                <h2 id="maturation-1">5. 🛢️ Maturation</h2>
+                <p>Because new-make grain spirit is very clean, cask
+                influence is crucial. Grain whisky matures extremely
+                well in:</p>
+                <ul>
+                <li><p>ex-bourbon casks (the classic choice)</p></li>
+                <li><p>occasionally in other casks for
+                finishing</p></li>
+                </ul>
+                <p>Long aging is common. Grain whisky often matures for
+                20–40 years, developing smooth, sweet, and subtle
+                characteristics.</p>
+                <h2 id="use-in-whisky-blends-and-single-grain-releases">6.
+                🥃 Use in Whisky Blends and Single Grain Releases</h2>
+                <p>Most grain whiskies are used for producing blended
+                Scotch, where it provides smoothness and balance to the
+                stronger flavours of malt whiskies.</p>
+                <p>However, single grain whisky—bottled from a single
+                grain distillery—also exists, and the style has grown in
+                popularity recently. Its character typically leans
+                toward:</p>
+                <ul>
+                <li><p>light sweetness</p></li>
+                <li><p>vanilla and toffee notes</p></li>
+                <li><p>soft grain character</p></li>
+                </ul>
+                <p>sometimes reminiscent of a gentle bourbon or a
+                rum-like sweetness.</p>
+                <h1 id="blended-whiskies">🥃 Blended whiskies</h1>
+                <p>There are several ways to produce blended whiskies.
+                Some blends are inexpensive and assembled with minimal
+                attention to detail, while others are crafted by master
+                blenders who combine carefully selected whiskies to
+                create complex, refined—and often costly—expressions. In
+                Japan, for example, some of the most highly regarded
+                whiskies are blends made from multiple house-produced
+                components, each distilled and matured with a specific
+                purpose before being combined.</p>
+                <p>By law, the age statement on a blended whisky must
+                reflect the youngest whisky in the blend.</p>
+                <p><strong>Blended Scotch</strong></p>
+                <p>A blend of one or more malt whiskies with one or more
+                grain whiskies is called a blended Scotch, or a Scotch
+                blend. Examples include:</p>
+                <ul>
+                <li><p>Johnnie Walker Black Label</p></li>
+                <li><p>Chivas Regal 12</p></li>
+                <li><p>Dewar’s White Label</p></li>
+                <li><p>Famous Grouse</p></li>
+                </ul>
+                <p><strong>Blended malt</strong></p>
+                <p>A blend of two or more malt whiskies is called a
+                blended malt whisky. Examples include:</p>
+                <ul>
+                <li><p>Monkey Shoulder</p></li>
+                <li><p>Compass Box – Spice Tree / Peat Monster</p></li>
+                <li><p>Johnnie Walker Green Label (the only malt-only
+                JW)</p></li>
+                <li><p>Nikka Taketsuru Pure Malt (Japanese blended malt,
+                globally known)</p></li>
+                </ul>
+                <p><strong>Blended grain</strong></p>
+                <p>A blend of two or more grain whiskies is called a
+                blended grain whisky. This is the smallest category, and
+                examples are:</p>
+                <ul>
+                <li><p>Compass Box – Hedonism (the most famous blended
+                grain whisky)</p></li>
+                <li><p>Snow Grouse (a blended grain from the Famous
+                Grouse family)</p></li>
+                <li><p>Haig Club Clubman (grain-focused and widely
+                marketed)</p></li>
+                </ul>
+    </main>
+
+</body>
+
+<!-- Et skript som fjerne emojis i nav: -->
+<script>
+    window.onload = function () {
+        const menyLenker = document.querySelectorAll('nav a');
+
+        menyLenker.forEach(function (lenke) {
+            // 1. Fjern tall-boksene (1️⃣, 2️⃣) og "variation selectors"
+            let renTekst = lenke.textContent.replace(/[\uFE0F\u20E3]/g, '');
+
+            // 2. Den utvidede vaskelisten:
+            // Vi legger til \u2B50 for stjernen og \u2600-\u26FF for eldre symboler
+            renTekst = renTekst.replace(/([\u2B50]|\uD83C[\uDF00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF]|[\u2600-\u27BF])/g, '');
+
+            // 3. Trim og rydd
+            lenke.textContent = renTekst.trim();
+        });
+    };
+</script>
+
+</html>
